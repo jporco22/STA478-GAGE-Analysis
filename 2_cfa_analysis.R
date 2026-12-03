@@ -7,7 +7,7 @@ library(dplyr)
 
 
 # source("C:/Users/jporc/STA478-GAGE-Analysis/gage_data_cleaning.R")
-# source("~/Desktop/STA478-GAGE-Analysis/gage_data_cleaning.R")
+#source("~/Desktop/STA478-GAGE-Analysis/gage_data_cleaning.R")
 
 ###CONFIRMATORY FACTOR ANALYSIS
 # using lavaan package cfa function
@@ -75,8 +75,13 @@ summary(tenth_cfa_fit, fit.measures=T)
 
 lavInspect(tenth_cfa_fit, what="std")$lambda
 
+#REVISION: extracting eigenvalues
+tenthcfa_cors<- lavInspect(tenth_cfa_fit, "cor.lv")
+tenthcfa_cors
+tenthcfa_eig<- eigen(tenthcfa_cors)
 
-
+tenthcfa_eig$values
+tenthcfa_eig$vectors
 
 ## Obtaining standardized factors
 

@@ -15,7 +15,7 @@ library(tibble)
 # ============================================================
 
 ordinal_rf_saved_object <- readRDS(
-  "~/Desktop/GAGE-Analysis/ordinal_rf_best_model_saved.rds"
+  "C:/Users/jporc/STA478-GAGE-Analysis/STA478-GAGE-Analysis/ordinal_rf_best_model_saved.rds"
 )
 
 ordinal_rf_best_model <- ordinal_rf_saved_object$model
@@ -77,14 +77,17 @@ factor_vars <- c(
   "cr_cs_location"
 )
 
+#Revised
 health_model_df <- health_reg_df %>%
   mutate(
-    SRH_collapsed_num = case_when(
+    SRH_collapsed = case_when(
       cr_hn_gnhlth_REV %in% c(1, 2, 3) ~ 1,
       cr_hn_gnhlth_REV == 4 ~ 2,
       cr_hn_gnhlth_REV == 5 ~ 3,
       TRUE ~ NA_real_
     ),
+    
+    SRH_collapsed_num = as.numeric(SRH_collapsed),
     
     SRH_collapsed_rf = factor(
       case_when(
@@ -97,18 +100,25 @@ health_model_df <- health_reg_df %>%
       ordered = TRUE
     ),
     
-    across(
-      all_of(factor_vars),
-      ~ haven::as_factor(.x)
-    )
+    hh_cs_youngcoh = as.factor(hh_cs_youngcoh),
+    list_crgender = as.factor(list_crgender),
+    nationality_collapsed = as.factor(nationality_collapsed),
+    cr_cs_location = as.factor(cr_cs_location)
   ) %>%
   dplyr::select(
     SRH_collapsed_num,
     SRH_collapsed_rf,
-    dplyr::all_of(predictor_vars)
+    all_of(predictor_vars)
   ) %>%
   na.omit()
 
+rf_formula <- as.formula(
+  paste("SRH_collapsed_rf ~", paste(predictor_vars, collapse = " + "))
+)
+
+#Julia added this in
+prediction_df <- health_model_df %>%
+    dplyr::select(dplyr::all_of(predictor_vars))
 
 # ============================================================
 # 3. PREDICT CLASS PROBABILITIES
@@ -116,7 +126,7 @@ health_model_df <- health_reg_df %>%
 
 ordinal_rf_probs <- predict(
   ordinal_rf_best_model,
-  data = prediction_df
+  data = prediction_df #changed df here from "prediction_df" originally
 )$predictions
 
 # Ensure probability columns are in the required order
@@ -343,6 +353,12 @@ ordinal_rf_best_importance <- tibble(
 
 cat("\nVariable importance:\n")
 print(ordinal_rf_best_importance)
+
+
+#Julia adding- relative importance values
+
+ordinal_rf_best_importance %>%
+  mutate(rel_imp = importance/sum(importance))
 
 # ============================================================
 # 13. OPTIONAL: DATA SET WITH OBSERVED AND PREDICTED RESULTS

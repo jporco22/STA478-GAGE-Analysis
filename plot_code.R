@@ -278,7 +278,7 @@ ordinal_rf_percentage_plot <- ggplot(
     ),
     labels = c(
       "Observed cases",
-      "Correctly predicted"
+      "Correctly classified"
     )
   ) +
   scale_x_discrete(
@@ -360,7 +360,7 @@ ordinal_rf_count_plot <- ggplot(
     ),
     labels = c(
       "Observed cases",
-      "Correctly predicted"
+      "Correctly classified"
     )
   ) +
   scale_x_discrete(
@@ -385,3 +385,12 @@ ordinal_rf_count_plot <- ggplot(
   )
 
 ordinal_rf_count_plot
+
+
+#Saving plots:
+ggsave("Ordinal_RF_SRH_percent.pdf", plot = ordinal_rf_percentage_plot, device = "pdf", dpi = 300)
+ggsave("Ordinal_RF_SRH_percent.png", plot = ordinal_rf_percentage_plot, device = "png", dpi = 300)
+
+ggsave("Ordinal_RF_SRH_count.pdf", plot = ordinal_rf_count_plot, device = "pdf", dpi = 300)
+ggsave("Ordinal_RF_SRH_count.png", plot = ordinal_rf_count_plot, device = "png", dpi = 300)
+

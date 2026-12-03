@@ -9,7 +9,7 @@ library(tibble)
 # LOAD SAVED RANDOM FOREST MODEL
 # ============================================================
 
-rf_saved_object <- readRDS("~/Desktop/GAGE-Analysis/rf_best_model_saved.rds")
+rf_saved_object <- readRDS("C:/Users/jporc/STA478-GAGE-Analysis/STA478-GAGE-Analysis/rf_best_model_saved.rds")
 
 rf_best_model <- rf_saved_object$model
 rf_best_threshold <- rf_saved_object$threshold
@@ -151,3 +151,4 @@ rf_best_importance <- tibble(
   arrange(desc(importance))
 
 rf_best_importance
+

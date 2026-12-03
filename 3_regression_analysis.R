@@ -89,7 +89,7 @@ tenth_cfa_fit <- cfa(tenth_cfa,
 # WARNING: Takes a long time to run
 # WARNING: Takes a long time to run
 # WARNING: Takes a long time to run
-# factor_scores <- lavPredict(tenth_cfa_fit, type = "lv")
+factor_scores <- lavPredict(tenth_cfa_fit, type = "lv")
 
 # Convert factor scores to a data frame so they are easier to combine
 factor_scores_df <- as.data.frame(factor_scores)
@@ -178,6 +178,12 @@ confint(cyrm_lm)
 summary(cyrm_lm)
 anova(cyrm_lm)
 
+reg_df$predicted_cr_rc_cyrm <- predict(cyrm_lm, newdata = reg_df)
+# 
+# # Look at first few observed vs predicted values
+reg_df %>% dplyr::select(hhid, cr_rc_cyrm, predicted_cr_rc_cyrm)
+# 
+
 ## Optional diagnostics
 # par(mfrow = c(2, 2))
 # plot(cyrm_lm)
@@ -255,7 +261,7 @@ health_reg_df <- health_reg_df %>%
 table(health_reg_df$SRH_collapsed)
 
 
-# For logistic
+# For binary logistic
 health_reg_df <- health_reg_df %>%
   mutate(
     SRH_binary = case_when(
