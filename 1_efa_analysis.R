@@ -6,7 +6,7 @@ library(dplyr)
 
 # Run the cleaning data file
 # source("C:/Users/jporc/STA478-GAGE-Analysis/gage_data_cleaning.R")
-# source("~/Desktop/GAGE-Analysis/0_cleaning.R")
+#source("~/Desktop/GAGE-Analysis/0_cleaning.R")
 
 # Other EFA attempts available on previous pushes.
 
@@ -84,6 +84,13 @@ efa_test<- efa(data = reduced_df,
 
 summary(efa_test, fit.measures = T)
 
+#REVISION: extracting eigenvalues
+efa_cors<- lavInspect(efa_test[[1]], "cor.lv")
+efa_cors
+efa_eig<- eigen(tenthcfa_cors)
+
+efa_eig$values
+efa_eig$vectors
 
 ###Adjust CFA model based on standardized loadings here.
 
